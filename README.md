@@ -71,6 +71,3 @@ npm run dev
 | GET | /api/admin/users | Admin | All users |
 | DELETE | /api/admin/posts/:id | Admin | Delete any post |
 
-## Read More
-- `HOW_TO_BUILD.md` — step by step build process
-- `INTERVIEW_QUESTIONS.md` — 25 viva questions with answers
