@@ -1,11 +1,12 @@
 'use client';
+import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { postsAPI, CATEGORIES } from '@/lib/api';
 import PostCard from '@/components/PostCard';
 import { Search, Filter, BookOpen } from 'lucide-react';
 
-export default function BlogPage() {
+function BlogContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [posts, setPosts] = useState([]);
@@ -47,7 +48,6 @@ export default function BlogPage() {
       </div>
 
       <div className="section py-8">
-        {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3 mb-8">
           <form className="flex-1 relative" onSubmit={(e) => { e.preventDefault(); updateParam('search', e.target.search.value); }}>
             <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
@@ -76,7 +76,6 @@ export default function BlogPage() {
           </div>
         )}
 
-        {/* Pagination */}
         {pagination.pages > 1 && (
           <div className="flex justify-center gap-2 mt-10">
             {[...Array(pagination.pages)].map((_, i) => (
@@ -89,5 +88,26 @@ export default function BlogPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function BlogPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen">
+        <div className="bg-white border-b border-stone-200">
+          <div className="section py-10">
+            <h1 className="text-4xl font-bold text-stone-900 mb-1">The Blog</h1>
+          </div>
+        </div>
+        <div className="section py-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[...Array(6)].map((_, i) => <div key={i} className="card h-72 animate-pulse bg-stone-100" />)}
+          </div>
+        </div>
+      </div>
+    }>
+      <BlogContent />
+    </Suspense>
   );
 }
